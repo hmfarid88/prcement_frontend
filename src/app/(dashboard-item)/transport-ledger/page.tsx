@@ -50,7 +50,7 @@ const Page = () => {
 
   useEffect(() => {
     const filtered = allProducts.filter(product =>
-      product.transport.toLowerCase().includes(filterCriteria.toLowerCase())
+      product.transport?.toLowerCase().includes(filterCriteria.toLowerCase())
     );
     setFilteredProducts(filtered);
   }, [filterCriteria, allProducts]);
@@ -60,7 +60,7 @@ const Page = () => {
   };
 
   const totalQty = filteredProducts.reduce((total, product) => {
-    return total + product.balance;
+    return total + (product?.balance ?? 0);
   }, 0);
 
   return (
@@ -97,8 +97,8 @@ const Page = () => {
                   {filteredProducts?.map((product, index) => (
                     <tr key={index}>
                       <td>{index + 1}</td>
-                      <td className="uppercase">{product?.transport}</td>
-                      <td>{Number(product?.balance.toFixed(2)).toLocaleString('en-IN')}</td>
+                      <td className="uppercase">{product?.transport ?? ''}</td>
+                      <td>{Number((product?.balance ?? 0).toFixed(2)).toLocaleString('en-IN')}</td>
                       <td><button onClick={() => handleDetails(product?.transport)} className="btn btn-xs btn-info">Details</button></td>
 
                     </tr>
