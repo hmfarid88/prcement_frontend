@@ -97,7 +97,7 @@ const Page = () => {
                   {filteredProducts?.map((product, index) => (
                     <tr key={index}>
                       <td>{index + 1}</td>
-                      <td className="uppercase">{product.transport}</td>
+                      <td className="uppercase">{product?.transport}</td>
                       <td>{Number(product?.balance.toFixed(2)).toLocaleString('en-IN')}</td>
                       <td><button onClick={() => handleDetails(product?.transport)} className="btn btn-xs btn-info">Details</button></td>
 
