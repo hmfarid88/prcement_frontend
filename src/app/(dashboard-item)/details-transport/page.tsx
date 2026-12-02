@@ -71,8 +71,8 @@ const Page = () => {
 
     useEffect(() => {
         const filtered = allProducts.filter(product =>
-            (product.date.toLowerCase().includes(filterCriteria.toLowerCase()) || '') ||
-            (product.truckno.toLowerCase().includes(filterCriteria.toLowerCase()) || '')
+            (product.date?.toLowerCase().includes(filterCriteria.toLowerCase()) || '') ||
+            (product.truckno?.toLowerCase().includes(filterCriteria.toLowerCase()) || '')
         );
         setFilteredProducts(filtered);
     }, [filterCriteria, allProducts]);

@@ -126,18 +126,18 @@ const Page = () => {
                     <tr key={index}>
                       <td>{index + 1}</td>
                       <td>{product.date}</td>
-                      <td className="capitalize">{product.category}</td>
-                      <td className="capitalize">{product.customer}</td>
-                      <td className="capitalize">{product.note}</td>
-                      <td className="capitalize">{product.productName}</td>
-                      <td className="uppercase">{product.invoiceNo}</td>
-                      <td className="uppercase">{product.transport}</td>
-                      <td className="uppercase">{product.truckNo}</td>
-                      <td>{product.rent.toLocaleString('en-IN')}</td>
-                      <td>{product.productQty.toLocaleString('en-IN')}</td>
-                      <td>{Number(product.dpRate.toFixed(2)).toLocaleString('en-IN')}</td>
-                      <td>{Number((product.dpRate * product.productQty).toFixed(2)).toLocaleString('en-IN')}</td>
-                      <td><button onClick={() => handleEdit(product.productId)} className="btn btn-primary btn-xs"><MdOutlineEditNote size={24} /></button></td>
+                      <td className="capitalize">{product?.category}</td>
+                      <td className="capitalize">{product?.customer}</td>
+                      <td className="capitalize">{product?.note}</td>
+                      <td className="capitalize">{product?.productName}</td>
+                      <td className="uppercase">{product?.invoiceNo}</td>
+                      <td className="uppercase">{product?.transport}</td>
+                      <td className="uppercase">{product?.truckNo}</td>
+                      <td>{product?.rent?.toLocaleString('en-IN')}</td>
+                      <td>{product?.productQty?.toLocaleString('en-IN')}</td>
+                      <td>{Number(product?.dpRate?.toFixed(2))?.toLocaleString('en-IN')}</td>
+                      <td>{Number((product?.dpRate * product?.productQty)?.toFixed(2))?.toLocaleString('en-IN')}</td>
+                      <td><button onClick={() => handleEdit(product?.productId)} className="btn btn-primary btn-xs"><MdOutlineEditNote size={24} /></button></td>
                     </tr>
                   ))}
                 </tbody>
