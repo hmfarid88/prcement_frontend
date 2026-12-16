@@ -12,6 +12,7 @@ type Product = {
     date: string;
     productName: string;
     productQty: number;
+    purchasePrice: number;
     productValue: number;
     payment: number;
     commission: number;
@@ -163,6 +164,7 @@ const Page = () => {
                                         <th>DATE</th>
                                         <th>PRODUCT / PAYMENT NAME</th>
                                         <th>PRODUCT QTY</th>
+                                        <th>PRODUCT RATE</th>
                                         <th>PRODUCT VALUE</th>
                                         <th>PAYMENT</th>
                                         <th>COMMISSION</th>
@@ -180,6 +182,7 @@ const Page = () => {
                                                 <td>{product?.date}</td>
                                                 <td>{product?.productName}</td>
                                                 <td>{Number(product?.productQty.toFixed(2)).toLocaleString('en-IN')}</td>
+                                                <td>{Number(product?.purchasePrice.toFixed(2)).toLocaleString('en-IN')}</td>
                                                 <td>{Number(product?.productValue.toFixed(2)).toLocaleString('en-IN')}</td>
                                                 <td>{Number(product?.payment.toFixed(2)).toLocaleString('en-IN')}</td>
                                                 <td>{Number(product?.commission.toFixed(2)).toLocaleString('en-IN')}</td>
@@ -191,7 +194,7 @@ const Page = () => {
                                 </tbody>
                                 <tfoot>
                                     <tr className="font-bold bg-base-200">
-                                        <td colSpan={3}>TOTAL</td>
+                                        <td colSpan={4}>TOTAL</td>
                                         <td>{Number(totalQty.toFixed(2)).toLocaleString('en-IN')}</td>
                                         <td>{Number(totalValue.toFixed(2)).toLocaleString('en-IN')}</td>
                                         <td>{Number(totalPayment.toFixed(2)).toLocaleString('en-IN')}</td>
