@@ -73,8 +73,8 @@ const Page = () => {
 
     useEffect(() => {
         const filtered = allProducts.filter(product =>
-            (product.date.toLowerCase().includes(filterCriteria.toLowerCase()) || '') ||
-            (product.productName.toLowerCase().includes(filterCriteria.toLowerCase()) || '')
+            (product?.date.toLowerCase().includes(filterCriteria.toLowerCase()) || '') ||
+            (product?.productName.toLowerCase().includes(filterCriteria.toLowerCase()) || '')
         );
         setFilteredProducts(filtered);
     }, [filterCriteria, allProducts]);
@@ -179,14 +179,14 @@ const Page = () => {
                                         return (
                                             <tr key={index}>
                                                 <td>{index + 1}</td>
-                                                <td>{product?.date}</td>
-                                                <td>{product?.productName}</td>
-                                                <td>{Number(product?.productQty.toFixed(2)).toLocaleString('en-IN')}</td>
-                                                <td>{Number(product?.purchasePrice.toFixed(2)).toLocaleString('en-IN')}</td>
-                                                <td>{Number(product?.productValue.toFixed(2)).toLocaleString('en-IN')}</td>
-                                                <td>{Number(product?.payment.toFixed(2)).toLocaleString('en-IN')}</td>
-                                                <td>{Number(product?.commission.toFixed(2)).toLocaleString('en-IN')}</td>
-                                                <td>{Number(cumulativeBalance.toFixed(2)).toLocaleString('en-IN')}</td>
+                                                <td>{product?.date??'-'}</td>
+                                                <td>{product?.productName??'-'}</td>
+                                                <td>{Number((product?.productQty??0).toFixed(2)).toLocaleString('en-IN')}</td>
+                                                <td>{Number((product?.purchasePrice??0).toFixed(2)).toLocaleString('en-IN')}</td>
+                                                <td>{Number((product?.productValue??0).toFixed(2)).toLocaleString('en-IN')}</td>
+                                                <td>{Number((product?.payment??0).toFixed(2)).toLocaleString('en-IN')}</td>
+                                                <td>{Number((product?.commission??0).toFixed(2)).toLocaleString('en-IN')}</td>
+                                                <td>{Number((cumulativeBalance??0).toFixed(2)).toLocaleString('en-IN')}</td>
 
                                             </tr>
                                         );
@@ -195,10 +195,10 @@ const Page = () => {
                                 <tfoot>
                                     <tr className="font-bold bg-base-200">
                                         <td colSpan={4}>TOTAL</td>
-                                        <td>{Number(totalQty.toFixed(2)).toLocaleString('en-IN')}</td>
-                                        <td>{Number(totalValue.toFixed(2)).toLocaleString('en-IN')}</td>
-                                        <td>{Number(totalPayment.toFixed(2)).toLocaleString('en-IN')}</td>
-                                        <td>{Number(totalCommission.toFixed(2)).toLocaleString('en-IN')}</td>
+                                        <td>{Number((totalQty??0).toFixed(2)).toLocaleString('en-IN')}</td>
+                                        <td>{Number((totalValue??0).toFixed(2)).toLocaleString('en-IN')}</td>
+                                        <td>{Number((totalPayment??0).toFixed(2)).toLocaleString('en-IN')}</td>
+                                        <td>{Number((totalCommission??0).toFixed(2)).toLocaleString('en-IN')}</td>
                                         <td></td>
                                     </tr>
                                 </tfoot>
