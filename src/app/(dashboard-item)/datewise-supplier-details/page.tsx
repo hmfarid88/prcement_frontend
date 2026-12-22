@@ -133,7 +133,7 @@ const Page = () => {
                                 </tbody>
                                 <tfoot>
                                     <tr className="font-bold bg-base-200">
-                                        <td colSpan={4}>TOTAL</td>
+                                        <td colSpan={3}>TOTAL</td>
                                         <td>{Number((totalQty ?? 0).toFixed(2)).toLocaleString('en-IN')}</td>
                                         <td></td>
                                         <td>{Number((totalValue ?? 0).toFixed(2)).toLocaleString('en-IN')}</td>
